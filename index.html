@@ -1,0 +1,698 @@
+<div class="quiz-systemes-container">
+    <style>
+        .quiz-systemes-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-main-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quiz-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .system-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .system-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 12px 24px;
+            margin: 0 8px 8px 0;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .system-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .system-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border-color: #ff6b6b;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .quiz-content {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 30px;
+            color: #333;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .current-system {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(45deg, #e3f2fd, #bbdefb);
+            border-radius: 10px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .chain-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chain-step {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #2196f3;
+            transition: all 0.3s ease;
+        }
+
+        .chain-step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(45deg, #2196f3, #1976d2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 8px;
+        }
+
+        .option-item {
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .option-item:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateX(5px);
+        }
+
+        .option-item.selected {
+            background: linear-gradient(45deg, #2196f3, #1976d2);
+            color: white;
+            border-color: #2196f3;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .option-item.correct {
+            background: linear-gradient(45deg, #4caf50, #45a049);
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .option-item.wrong {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+            color: white;
+            border-color: #f44336;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 60, 114, 0.4);
+        }
+
+        .control-btn.success {
+            background: linear-gradient(45deg, #4caf50, #45a049);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .control-btn.info {
+            background: linear-gradient(45deg, #ff9800, #f57c00);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .results-panel {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            border-left: 5px solid #2196f3;
+            display: none;
+        }
+
+        .results-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .score-display {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .embed-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        .embed-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .embed-code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            word-break: break-all;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-systemes-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .quiz-main-title {
+                font-size: 24px;
+            }
+            
+            .chain-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+
+    <div class="quiz-header">
+        <h1 class="quiz-main-title">⚡ Quiz - Chaînes d'Énergie</h1>
+        <p class="quiz-subtitle">Identifiez les composants de chaque fonction technique</p>
+    </div>
+
+    <div class="system-selector">
+        <button class="system-btn active" onclick="selectSystem('ventilateur')">🌀 Ventilateur</button>
+        <button class="system-btn" onclick="selectSystem('perceuse')">🔧 Perceuse</button>
+        <button class="system-btn" onclick="selectSystem('voiture')">🚗 Voiture</button>
+        <button class="system-btn" onclick="selectSystem('velo')">🚴 Vélo électrique</button>
+        <button class="system-btn" onclick="selectSystem('mixeur')">🥤 Mixeur</button>
+        <button class="system-btn" onclick="selectSystem('trottinette')">🛴 Trottinette électrique</button>
+    </div>
+
+    <div class="quiz-content">
+        <div id="current-system-display" class="current-system">
+            🌀 Ventilateur
+        </div>
+
+        <div class="chain-container" id="chain-container">
+            <!-- Généré par JavaScript -->
+        </div>
+
+        <div class="quiz-controls">
+            <button class="control-btn success" onclick="checkAnswers()">✅ Vérifier les réponses</button>
+            <button class="control-btn" onclick="resetQuiz()">🔄 Recommencer</button>
+            <button class="control-btn info" onclick="showSolution()">💡 Voir la solution</button>
+            <button class="control-btn" onclick="nextSystem()">➡️ Système suivant</button>
+        </div>
+
+        <div id="results-panel" class="results-panel">
+            <div class="results-title">📊 Résultats</div>
+            <div id="score-display" class="score-display"></div>
+            <div id="details-display"></div>
+        </div>
+    </div>
+
+    <div class="embed-section">
+        <div class="embed-title">🔗 Intégrer ce quiz sur votre site</div>
+        <p style="text-align: center; margin-bottom: 15px; opacity: 0.9;">Copiez ce code pour intégrer le quiz sur votre site web :</p>
+        <div class="embed-code">
+            <button class="copy-btn" onclick="copyEmbedCode()">Copier</button>
+            <div id="embed-code-text"></div>
+        </div>
+        <p style="text-align: center; margin-top: 10px; font-size: 12px; opacity: 0.8;">
+            Vous pouvez aussi héberger ce code sur GitHub Pages, CodePen ou tout autre service d'hébergement web.
+        </p>
+    </div>
+</div>
+
+<script>
+const systemsData = {
+    ventilateur: {
+        name: "🌀 Ventilateur",
+        functions: {
+            alimenter: {
+                title: "⚡ Alimenter",
+                options: ["Prise électrique", "Batterie rechargeable", "Panneau solaire", "Pile 9V"],
+                correct: 0
+            },
+            distribuer: {
+                title: "🔘 Distribuer",
+                options: ["Interrupteur", "Variateur de vitesse", "Télécommande", "Bouton poussoir"],
+                correct: 0
+            },
+            convertir: {
+                title: "🔄 Convertir",
+                options: ["Moteur électrique → énergie mécanique", "Alternateur → électricité", "Réducteur → couple", "Transformateur → tension"],
+                correct: 0
+            },
+            transmettre: {
+                title: "⚙️ Transmettre",
+                options: ["Axe + pales", "Courroie + poulies", "Engrenages", "Chaîne + pignons"],
+                correct: 0
+            }
+        }
+    },
+    perceuse: {
+        name: "🔧 Perceuse",
+        functions: {
+            alimenter: {
+                title: "⚡ Alimenter",
+                options: ["Prise électrique 220V", "Batterie lithium", "Générateur", "Pile alcaline"],
+                correct: 1
+            },
+            distribuer: {
+                title: "🔘 Distribuer",
+                options: ["Gâchette progressive", "Interrupteur simple", "Bouton rotatif", "Pédale"],
+                correct: 0
+            },
+            convertir: {
+                title: "🔄 Convertir",
+                options: ["Moteur électrique → rotation", "Moteur thermique → mouvement", "Vérin → translation", "Ressort → force"],
+                correct: 0
+            },
+            transmettre: {
+                title: "⚙️ Transmettre",
+                options: ["Réducteur + mandrin", "Courroie dentée", "Cardans", "Axe direct"],
+                correct: 0
+            }
+        }
+    },
+    voiture: {
+        name: "🚗 Voiture",
+        functions: {
+            alimenter: {
+                title: "⚡ Alimenter",
+                options: ["Réservoir d'essence", "Batterie électrique", "Panneau solaire", "Pile à combustible"],
+                correct: 0
+            },
+            distribuer: {
+                title: "🔘 Distribuer",
+                options: ["Pédale d'accélérateur", "Volant", "Levier de vitesse", "Frein à main"],
+                correct: 0
+            },
+            convertir: {
+                title: "🔄 Convertir",
+                options: ["Moteur thermique → énergie mécanique", "Alternateur → électricité", "Servo-direction", "Amortisseurs"],
+                correct: 0
+            },
+            transmettre: {
+                title: "⚙️ Transmettre",
+                options: ["Boîte de vitesses + roues", "Différentiel", "Embrayage", "Cardans"],
+                correct: 0
+            }
+        }
+    },
+    velo: {
+        name: "🚴 Vélo électrique",
+        functions: {
+            alimenter: {
+                title: "⚡ Alimenter",
+                options: ["Batterie lithium-ion", "Dynamo sur roue", "Panneau solaire", "Piles rechargeables"],
+                correct: 0
+            },
+            distribuer: {
+                title: "🔘 Distribuer",
+                options: ["Contrôleur électronique", "Pédalier", "Guidon", "Dérailleur"],
+                correct: 0
+            },
+            convertir: {
+                title: "🔄 Convertir",
+                options: ["Moteur électrique → rotation", "Effort humain → mouvement", "Freinage → chaleur", "Vent → résistance"],
+                correct: 0
+            },
+            transmettre: {
+                title: "⚙️ Transmettre",
+                options: ["Chaîne + pignons + roue", "Courroie + poulies", "Cardans", "Engrenages"],
+                correct: 0
+            }
+        }
+    },
+    mixeur: {
+        name: "🥤 Mixeur",
+        functions: {
+            alimenter: {
+                title: "⚡ Alimenter",
+                options: ["Prise électrique 220V", "Batterie rechargeable", "Panneau solaire", "Manivelle manuelle"],
+                correct: 0
+            },
+            distribuer: {
+                title: "🔘 Distribuer",
+                options: ["Boutons de vitesse", "Interrupteur marche/arrêt", "Variateur rotatif", "Pédale"],
+                correct: 0
+            },
+            convertir: {
+                title: "🔄 Convertir",
+                options: ["Moteur électrique → rotation rapide", "Réducteur → couple", "Alternateur", "Transformateur"],
+                correct: 0
+            },
+            transmettre: {
+                title: "⚙️ Transmettre",
+                options: ["Axe + lames rotatives", "Engrenages", "Courroie", "Chaîne"],
+                correct: 0
+            }
+        }
+    },
+    trottinette: {
+        name: "🛴 Trottinette électrique",
+        functions: {
+            alimenter: {
+                title: "⚡ Alimenter",
+                options: ["Batterie lithium intégrée", "Prise secteur", "Panneau solaire", "Dynamo"],
+                correct: 0
+            },
+            distribuer: {
+                title: "🔘 Distribuer",
+                options: ["Gâchette d'accélération", "Bouton power", "Écran de contrôle", "Pédale"],
+                correct: 0
+            },
+            convertir: {
+                title: "🔄 Convertir",
+                options: ["Moteur électrique dans roue", "Moteur sur plateau", "Courroie", "Pédalier"],
+                correct: 0
+            },
+            transmettre: {
+                title: "⚙️ Transmettre",
+                options: ["Roue motorisée directe", "Chaîne + pignons", "Courroie + poulies", "Cardans"],
+                correct: 0
+            }
+        }
+    }
+};
+
+let currentSystem = 'ventilateur';
+let userAnswers = {};
+let systemOrder = Object.keys(systemsData);
+let currentSystemIndex = 0;
+
+function selectSystem(systemName) {
+    currentSystem = systemName;
+    currentSystemIndex = systemOrder.indexOf(systemName);
+    
+    // Mettre à jour les boutons
+    document.querySelectorAll('.system-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    loadSystem();
+}
+
+function loadSystem() {
+    const system = systemsData[currentSystem];
+    document.getElementById('current-system-display').textContent = system.name;
+    
+    const container = document.getElementById('chain-container');
+    container.innerHTML = '';
+    
+    userAnswers[currentSystem] = {};
+    
+    Object.keys(system.functions).forEach((functionKey, index) => {
+        const func = system.functions[functionKey];
+        
+        const stepDiv = document.createElement('div');
+        stepDiv.className = 'chain-step';
+        
+        stepDiv.innerHTML = `
+            <div class="step-title">
+                <div class="step-icon">${index + 1}</div>
+                ${func.title}
+            </div>
+            <div class="options-grid">
+                ${func.options.map((option, optionIndex) => `
+                    <div class="option-item" 
+                         onclick="selectOption('${functionKey}', ${optionIndex})"
+                         data-function="${functionKey}" 
+                         data-option="${optionIndex}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        
+        container.appendChild(stepDiv);
+    });
+    
+    // Réinitialiser l'affichage des résultats
+    document.getElementById('results-panel').style.display = 'none';
+    
+    // Mettre à jour le code d'intégration
+    updateEmbedCode();
+}
+
+function selectOption(functionKey, optionIndex) {
+    // Désélectionner les autres options de cette fonction
+    document.querySelectorAll(`[data-function="${functionKey}"]`).forEach(option => {
+        option.classList.remove('selected');
+    });
+    
+    // Sélectionner la nouvelle option
+    document.querySelector(`[data-function="${functionKey}"][data-option="${optionIndex}"]`).classList.add('selected');
+    
+    // Sauvegarder la réponse
+    if (!userAnswers[currentSystem]) {
+        userAnswers[currentSystem] = {};
+    }
+    userAnswers[currentSystem][functionKey] = optionIndex;
+}
+
+function checkAnswers() {
+    const system = systemsData[currentSystem];
+    let correct = 0;
+    let total = 0;
+    
+    // Réinitialiser les styles
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('correct', 'wrong');
+    });
+    
+    Object.keys(system.functions).forEach(functionKey => {
+        total++;
+        const correctAnswer = system.functions[functionKey].correct;
+        const userAnswer = userAnswers[currentSystem]?.[functionKey];
+        
+        if (userAnswer !== undefined) {
+            const userOptionElement = document.querySelector(`[data-function="${functionKey}"][data-option="${userAnswer}"]`);
+            const correctOptionElement = document.querySelector(`[data-function="${functionKey}"][data-option="${correctAnswer}"]`);
+            
+            if (userAnswer === correctAnswer) {
+                userOptionElement.classList.add('correct');
+                correct++;
+            } else {
+                userOptionElement.classList.add('wrong');
+                correctOptionElement.classList.add('correct');
+            }
+        } else {
+            // Montrer la bonne réponse si aucune réponse donnée
+            const correctOptionElement = document.querySelector(`[data-function="${functionKey}"][data-option="${correctAnswer}"]`);
+            correctOptionElement.classList.add('correct');
+        }
+    });
+    
+    const percentage = Math.round((correct / total) * 100);
+    
+    document.getElementById('score-display').innerHTML = `
+        <div style="color: ${percentage >= 75 ? '#4caf50' : percentage >= 50 ? '#ff9800' : '#f44336'}">
+            ${correct}/${total} bonnes réponses (${percentage}%)
+        </div>
+        ${percentage >= 90 ? '🏆 Excellent !' : 
+          percentage >= 75 ? '🎉 Très bien !' : 
+          percentage >= 50 ? '👍 Pas mal !' : '💪 À réviser !'}
+    `;
+    
+    document.getElementById('results-panel').style.display = 'block';
+}
+
+function resetQuiz() {
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected', 'correct', 'wrong');
+    });
+    
+    userAnswers[currentSystem] = {};
+    document.getElementById('results-panel').style.display = 'none';
+}
+
+function showSolution() {
+    const system = systemsData[currentSystem];
+    
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected', 'wrong');
+    });
+    
+    Object.keys(system.functions).forEach(functionKey => {
+        const correctAnswer = system.functions[functionKey].correct;
+        const correctOptionElement = document.querySelector(`[data-function="${functionKey}"][data-option="${correctAnswer}"]`);
+        correctOptionElement.classList.add('correct');
+    });
+    
+    document.getElementById('score-display').innerHTML = '💡 Solution affichée !';
+    document.getElementById('results-panel').style.display = 'block';
+}
+
+function nextSystem() {
+    currentSystemIndex = (currentSystemIndex + 1) % systemOrder.length;
+    const nextSystemName = systemOrder[currentSystemIndex];
+    
+    // Mettre à jour le bouton actif
+    document.querySelectorAll('.system-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    const nextButton = Array.from(document.querySelectorAll('.system-btn')).find(btn => 
+        btn.onclick.toString().includes(nextSystemName)
+    );
+    if (nextButton) {
+        nextButton.classList.add('active');
+    }
+    
+    currentSystem = nextSystemName;
+    loadSystem();
+}
+
+function updateEmbedCode() {
+    const currentUrl = window.location.href;
+    const embedCode = `<iframe src="${currentUrl}" width="100%" height="800" frameborder="0" style="border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);"></iframe>`;
+    
+    document.getElementById('embed-code-text').textContent = embedCode;
+}
+
+function copyEmbedCode() {
+    const embedText = document.getElementById('embed-code-text').textContent;
+    navigator.clipboard.writeText(embedText).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copié !';
+        btn.style.background = '#27ae60';
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '#3498db';
+        }, 2000);
+    });
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    loadSystem();
+    updateEmbedCode();
+});
+</script>
